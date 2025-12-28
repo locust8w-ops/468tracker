@@ -1,0 +1,146 @@
+{
+  "staff": [
+    "Tsang Kin Hang, Kevin",
+    "Fung Yuen Wing, Kathy",
+    "Lau Ka Hei, Katherine",
+    "Yiu Tsz Ching, Angel",
+    "Choi Ka Lun, Alan",
+    "Lam Hoi Yan Edwina",
+    "Chan Tin Chung, Don",
+    "Imada Hikari",
+    "Wong Chi Man, Rosalind",
+    "Fan Hiu Lam, Raees"
+  ],
+  "worklog": [
+    {
+      "staff": "Tsang Kin Hang, Kevin",
+      "date": "2026-01-02",
+      "hours": 8
+    },
+    {
+      "staff": "Fung Yuen Wing, Kathy",
+      "date": "2026-01-03",
+      "hours": 8
+    },
+    {
+      "staff": "Fung Yuen Wing, Kathy",
+      "date": "2026-01-17",
+      "hours": 8
+    },
+    {
+      "staff": "Lau Ka Hei, Katherine",
+      "date": "2026-01-01",
+      "hours": 8
+    },
+    {
+      "staff": "Lau Ka Hei, Katherine",
+      "date": "2026-01-10",
+      "hours": 8
+    },
+    {
+      "staff": "Lau Ka Hei, Katherine",
+      "date": "2026-01-24",
+      "hours": 8
+    },
+    {
+      "staff": "Yiu Tsz Ching, Angel",
+      "date": "2026-01-11",
+      "hours": 8
+    },
+    {
+      "staff": "Yiu Tsz Ching, Angel",
+      "date": "2026-01-18",
+      "hours": 8
+    },
+    {
+      "staff": "Yiu Tsz Ching, Angel",
+      "date": "2026-01-25",
+      "hours": 8
+    },
+    {
+      "staff": "Yiu Tsz Ching, Angel",
+      "date": "2026-01-31",
+      "hours": 8
+    },
+    {
+      "staff": "Choi Ka Lun, Alan",
+      "date": "2026-01-10",
+      "hours": 8
+    },
+    {
+      "staff": "Choi Ka Lun, Alan",
+      "date": "2026-01-24",
+      "hours": 8
+    },
+    {
+      "staff": "Lam Hoi Yan Edwina",
+      "date": "2026-01-01",
+      "hours": 8
+    },
+    {
+      "staff": "Lam Hoi Yan Edwina",
+      "date": "2026-01-17",
+      "hours": 8
+    },
+    {
+      "staff": "Lam Hoi Yan Edwina",
+      "date": "2026-01-31",
+      "hours": 8
+    },
+    {
+      "staff": "Chan Tin Chung, Don",
+      "date": "2026-01-02",
+      "hours": 8
+    },
+    {
+      "staff": "Chan Tin Chung, Don",
+      "date": "2026-01-03",
+      "hours": 8
+    },
+    {
+      "staff": "Imada Hikari",
+      "date": "2026-01-04",
+      "hours": 8
+    },
+    {
+      "staff": "Imada Hikari",
+      "date": "2026-01-25",
+      "hours": 8
+    },
+    {
+      "staff": "Wong Chi Man, Rosalind",
+      "date": "2026-01-03",
+      "hours": 8
+    },
+    {
+      "staff": "Wong Chi Man, Rosalind",
+      "date": "2026-01-04",
+      "hours": 8
+    },
+    {
+      "staff": "Wong Chi Man, Rosalind",
+      "date": "2026-01-31",
+      "hours": 8
+    },
+    {
+      "staff": "Fan Hiu Lam, Raees",
+      "date": "2026-01-01",
+      "hours": 8
+    },
+    {
+      "staff": "Fan Hiu Lam, Raees",
+      "date": "2026-01-08",
+      "hours": 8
+    },
+    {
+      "staff": "Fan Hiu Lam, Raees",
+      "date": "2026-01-11",
+      "hours": 8
+    },
+    {
+      "staff": "Fan Hiu Lam, Raees",
+      "date": "2026-01-18",
+      "hours": 8
+    }
+  ]
+}

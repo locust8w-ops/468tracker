@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>468 連續性合約監察 Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Noto Sans CJK HK';
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #1f4e78;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .date-selector {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .date-selector h3 {
+            color: #1f4e78;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .date-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .date-input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        input[type="date"] {
+            padding: 8px 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        input[type="date"]:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        input[type="date"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 8px rgba(102, 126, 234, 0.2);
+        }
+
+        .slider-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .slider-group label {
+            margin-bottom: 0;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s;
+        }
+
+        input[type="range"]::-moz-range-thumb:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+        }
+
+        .slider-date-display {
+            min-width: 100px;
+            text-align: center;
+            font-weight: 600;
+            color: #667eea;
+            font-size: 14px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e8e8e8;
+            border-color: #667eea;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .metric-label {
+            color: #666;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1f4e78;
+        }
+
+        .metric-status {
+            font-size: 12px;
+            margin-top: 8px;
+            padding: 6px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .status-ok {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        .table-container h3 {
+            color: #1f4e78;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f8f9fa;
+            border-bottom: 2px solid #ddd;
+        }
+
+        th {
+            padding: 12px 15px;
+            text-align: center;
+            font-weight: 600;
+            color: #1f4e78;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #f8f9ff;
+        }
+
+        .staff-name {
+            text-align: left;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .hours-value {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .ok {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .danger {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            font-size: 13px;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid white;
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: white;
+        }
+
+        .date-range-display {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .date-controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .slider-group {
+                width: 100%;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 標題 -->
+        <div class="header">
+            <h1>📊 468 連續性合約監察 Dashboard</h1>
+            <p>實時監察員工工時，避免觸發連續性合約風險</p>
+        </div>
+
+        <!-- 日期選擇區 -->
+        <div class="date-selector">
+            <h3>📅 日期範圍選擇</h3>
+            <div class="info-box">
+                ⚠️ 新規例於 2026 年 1 月 18 日生效 | 規則：每週 < 17 小時 | Rolling 4 週 < 68 小時
+            </div>
+
+            <div class="date-controls">
+                <div class="date-input-group">
+                    <label for="dateInput">檢查日期：</label>
+                    <input type="date" id="dateInput" value="2026-01-18">
+                </div>
+
+                <div class="slider-group">
+                    <label for="dateSlider">拖動滑軸：</label>
+                    <input type="range" id="dateSlider" min="0" max="34" value="21" step="1">
+                    <div class="slider-date-display" id="sliderDateDisplay">2026-01-18</div>
+                </div>
+
+                <div class="date-range-display" id="dateRangeDisplay">
+                    檢查範圍：2025-12-22 至 2026-01-18
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick="updateDashboard()">🔄 更新</button>
+                    <button class="btn-secondary" onclick="resetToToday()">今日</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 快速統計 -->
+        <div class="metrics">
+            <div class="metric-card">
+                <div class="metric-label">超標員工數</div>
+                <div class="metric-value" id="exceedCount">0</div>
+                <div class="metric-status" id="exceedStatus" class="status-ok">✅ 全員安全</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">警告員工數</div>
+                <div class="metric-value" id="warningCount">0</div>
+                <div class="metric-status" id="warningStatus" class="status-ok">✅ 無警告</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">平均 4 週工時</div>
+                <div class="metric-value" id="avgHours">0.0</div>
+                <div class="metric-status" id="avgStatus" class="status-ok">✅ 正常</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">最高風險</div>
+                <div class="metric-value" id="maxHours">0.0</div>
+                <div class="metric-status" id="maxStatus" class="status-ok">✅ 監控中</div>
+            </div>
+        </div>
+
+        <!-- 詳細表格 -->
+        <div class="table-container">
+            <h3>員工風險詳細表</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>員工名</th>
+                        <th>4 週總工時</th>
+                        <th>風險等級</th>
+                        <th>狀態</th>
+                        <th>備註</th>
+                    </tr>
+                </thead>
+                <tbody id="staffTable">
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: #999;">載入中...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            <p>💡 提示：向左滑動可查看過去日期的風險 | 向右滑動可預測未來風險</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Data Last Updated: <span id="updateTime">--:--:--</span></p>
+        </div>
+    </div>
+
+    <script>
+        // 全局數據
+        let workData = {
+            staff: [],
+            worklog: []
+        };
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // 讀取數據
+                const response = await fetch('468_data.json');
+                workData = await response.json();
+                console.log('✓ 數據載入成功');
+                
+                // 綁定事件
+                document.getElementById('dateInput').addEventListener('change', syncDateInput);
+                document.getElementById('dateSlider').addEventListener('input', syncDateSlider);
+                
+                // 首次更新
+                updateDashboard();
+            } catch (error) {
+                console.error('❌ 數據載入失敗:', error);
+                alert('無法載入數據檔案。請確保 468_data.json 在同一個資料夾。');
+            }
+        });
+
+        // 同步日期輸入
+        function syncDateInput() {
+            const dateInput = document.getElementById('dateInput').value;
+            const startDate = new Date('2025-12-22');
+            const selectedDate = new Date(dateInput);
+            const daysDiff = Math.floor((selectedDate - startDate) / (1000 * 60 * 60 * 24));
+            
+            document.getElementById('dateSlider').value = Math.max(0, Math.min(34, daysDiff));
+            syncDateSlider();
+        }
+
+        // 同步滑軸
+        function syncDateSlider() {
+            const slider = document.getElementById('dateSlider');
+            const startDate = new Date('2025-12-22');
+            const selectedDate = new Date(startDate.getTime() + parseInt(slider.value) * 24 * 60 * 60 * 1000);
+            
+            const dateStr = selectedDate.toISOString().split('T')[0];
+            document.getElementById('dateInput').value = dateStr;
+            document.getElementById('sliderDateDisplay').textContent = dateStr;
+            
+            // 更新日期範圍顯示
+            const rangeStartDate = new Date(selectedDate.getTime() - 27 * 24 * 60 * 60 * 1000);
+            const rangeStr = `檢查範圍：${rangeStartDate.toISOString().split('T')[0]} 至 ${dateStr}`;
+            document.getElementById('dateRangeDisplay').textContent = rangeStr;
+        }
+
+        // 重置為今日
+        function resetToToday() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateInput').value = today;
+            syncDateInput();
+            updateDashboard();
+        }
+
+        // 計算 rolling 4 週工時
+        function getHoursInRange(staffName, endDate) {
+            const startDate = new Date(endDate);
+            startDate.setDate(startDate.getDate() - 27); // 28 天 = 4 週
+            
+            let totalHours = 0;
+            workData.worklog.forEach(record => {
+                if (record.staff === staffName) {
+                    const recordDate = new Date(record.date);
+                    if (recordDate >= startDate && recordDate <= new Date(endDate)) {
+                        totalHours += record.hours;
+                    }
+                }
+            });
+            
+            return totalHours;
+        }
+
+        // 獲取風險等級
+        function getRiskLevel(hours) {
+            if (hours >= 68) return { level: '🔴 TRIGGER', class: 'danger', text: '觸發 468' };
+            if (hours >= 60) return { level: '🟡 WARNING', class: 'warning', text: '接近警示' };
+            return { level: '✅ SAFE', class: 'ok', text: '安全' };
+        }
+
+        // 更新 Dashboard
+        function updateDashboard() {
+            const dateStr = document.getElementById('dateInput').value;
+            
+            // 計算每個員工的 4 週工時
+            const staffStats = workData.staff.map(staff => {
+                const hours = getHoursInRange(staff, dateStr);
+                const risk = getRiskLevel(hours);
+                return {
+                    staff,
+                    hours: parseFloat(hours.toFixed(1)),
+                    ...risk
+                };
+            });
+
+            // 更新表格
+            const tableBody = document.getElementById('staffTable');
+            tableBody.innerHTML = staffStats.map(stat => `
+                <tr>
+                    <td class="staff-name">${stat.staff}</td>
+                    <td class="hours-value">${stat.hours.toFixed(1)}h</td>
+                    <td><span class="metric-status ${stat.class}">${stat.level}</span></td>
+                    <td>${stat.text}</td>
+                    <td>${stat.hours >= 68 ? '❌ 需要調整編更' : stat.hours >= 60 ? '⚠️ 監控中' : '✅'}</td>
+                </tr>
+            `).join('');
+
+            // 更新指標
+            const exceeds = staffStats.filter(s => s.hours >= 68).length;
+            const warnings = staffStats.filter(s => s.hours >= 60 && s.hours < 68).length;
+            const avgHours = (staffStats.reduce((sum, s) => sum + s.hours, 0) / staffStats.length).toFixed(1);
+            const maxHours = Math.max(...staffStats.map(s => s.hours)).toFixed(1);
+
+            document.getElementById('exceedCount').textContent = exceeds;
+            document.getElementById('warningCount').textContent = warnings;
+            document.getElementById('avgHours').textContent = avgHours;
+            document.getElementById('maxHours').textContent = maxHours;
+
+            // 更新狀態標籤
+            const exceedStatus = exceeds > 0 ? `<span class="danger">⚠️ 有 ${exceeds} 人超標</span>` : '<span class="ok">✅ 全員安全</span>';
+            const warningStatus = warnings > 0 ? `<span class="warning">⚠️ 有 ${warnings} 人警告</span>` : '<span class="ok">✅ 無警告</span>';
+            
+            document.getElementById('exceedStatus').innerHTML = exceedStatus;
+            document.getElementById('warningStatus').innerHTML = warningStatus;
+            document.getElementById('avgStatus').innerHTML = avgHours < 60 ? '<span class="ok">✅ 正常</span>' : '<span class="warning">⚠️ 接近</span>';
+            document.getElementById('maxStatus').innerHTML = maxHours >= 68 ? '<span class="danger">⚠️ 超標</span>' : '<span class="warning">⚠️ 監控中</span>';
+
+            // 更新時間戳
+            const now = new Date();
+            document.getElementById('updateTime').textContent = now.toLocaleTimeString('zh-HK');
+        }
+    </script>
+</body>
+</html>
